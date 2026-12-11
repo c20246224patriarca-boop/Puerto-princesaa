@@ -49,4 +49,131 @@ import Layout from '../layouts/Layout.astro';
       </article>
     </div>
   </section>
+
+  <section class="visitor-inquiry">
+    <div class="inquiry-inner">
+      <p class="inquiry-eyebrow">VISITOR INQUIRY</p>
+      <h2>Tell us what you'd like to know.</h2>
+
+      <form>
+        <label for="visitor-name">Your name *</label>
+        <input id="visitor-name" name="name" type="text" required />
+
+        <label for="visitor-email">Email address *</label>
+        <input id="visitor-email" name="email" type="email" required />
+
+        <label for="inquiry-topic">What is your message about?</label>
+        <select id="inquiry-topic" name="topic">
+          <option>Getting around &amp; travel planning</option>
+          <option>Hotels and accommodations</option>
+          <option>Island hopping and tours</option>
+          <option>Heritage and cultural visits</option>
+          <option>Other information</option>
+        </select>
+
+        <label for="visitor-message">Your message *</label>
+        <textarea id="visitor-message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Prepare Inquiry <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .visitor-inquiry {
+    background:
+      linear-gradient(90deg, rgba(7, 26, 49, 0.98), rgba(12, 61, 89, 0.92)),
+      url("/images/underground-river.png") center/cover;
+    color: white;
+  }
+
+  .inquiry-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 44px 15px 48px;
+  }
+
+  .inquiry-eyebrow {
+    margin: 0 0 8px;
+    color: #e0c16c;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+
+  .inquiry-inner h2 {
+    margin: 0 0 24px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+  }
+
+  .inquiry-inner form {
+    display: grid;
+  }
+
+  .inquiry-inner label {
+    margin: 18px 0 8px;
+    color: #f1df8d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .inquiry-inner input,
+  .inquiry-inner select,
+  .inquiry-inner textarea {
+    width: 100%;
+    border: 1px solid rgba(126, 170, 194, 0.35);
+    border-radius: 3px;
+    background: rgba(10, 34, 57, 0.72);
+    color: white;
+    padding: 11px 12px;
+    font: inherit;
+    outline: none;
+  }
+
+  .inquiry-inner input,
+  .inquiry-inner select {
+    height: 44px;
+  }
+
+  .inquiry-inner textarea {
+    resize: vertical;
+  }
+
+  .inquiry-inner input:focus,
+  .inquiry-inner select:focus,
+  .inquiry-inner textarea:focus {
+    border-color: #dfbd67;
+  }
+
+  .inquiry-inner select option {
+    background: #123c58;
+  }
+
+  .inquiry-inner button {
+    width: max-content;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 2px;
+    background: #f1df8d;
+    color: #15384d;
+    padding: 13px 18px;
+    font-weight: 800;
+  }
+
+  .inquiry-inner button span {
+    margin-left: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .inquiry-inner {
+      padding: 32px 16px 38px;
+    }
+
+    .inquiry-inner h2 {
+      font-size: 24px;
+    }
+  }
+</style>
