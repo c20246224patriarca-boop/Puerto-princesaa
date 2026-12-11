@@ -57,35 +57,26 @@ const heritageSites = [
 <style>
 	.heritage-section {
 		position: relative;
-		max-width: 1160px;
-		padding: 22px 7px 24px;
-	}
-
-	.heritage-section::before {
-		content: "";
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		height: 105px;
-		z-index: 0;
+		width: 100%;
+		max-width: none;
+		min-height: 610px;
+		padding: 54px max(15px, calc((100% - 1160px) / 2)) 38px;
 		background:
-			linear-gradient(90deg, rgba(244, 235, 221, 0.98) 0%, rgba(244, 235, 221, 0.75) 42%, rgba(244, 235, 221, 0.12) 100%),
-			url("/images/plaza-cuartel-photo.jpg") center 48% / cover no-repeat;
+			linear-gradient(180deg, rgba(248, 243, 233, 0.94) 0%, rgba(248, 243, 233, 0.78) 32%, rgba(248, 243, 233, 0.22) 72%, rgba(248, 243, 233, 0.72) 100%),
+			url("/images/historical-heritage-background.png") center 52% / cover no-repeat;
 	}
 
 	.section-heading {
 		position: relative;
 		z-index: 1;
 		max-width: 620px;
-		margin-bottom: 9px;
-		min-height: 74px;
+		margin: 0 0 72px;
 	}
 
 	.eyebrow {
 		margin: 0 0 8px;
 		color: #c89b50;
-		font-size: 8px;
+		font-size: 12px;
 		line-height: 1;
 		font-weight: 700;
 		text-transform: uppercase;
@@ -95,8 +86,8 @@ const heritageSites = [
 	h1 {
 		margin: 0 0 7px;
 		color: #174d3a;
-		font-size: 24px;
-		line-height: 0.96;
+		font-size: 42px;
+		line-height: 1.05;
 		font-weight: 800;
 		letter-spacing: -0.02em;
 	}
@@ -105,8 +96,8 @@ const heritageSites = [
 		margin: 0;
 		max-width: 540px;
 		color: #52635c;
-		font-size: 8.5px;
-		line-height: 1.55;
+		font-size: 15px;
+		line-height: 1.6;
 	}
 
 	.heritage-grid {
@@ -114,12 +105,13 @@ const heritageSites = [
 		z-index: 1;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 11px;
+		gap: 22px;
 	}
 
 	@media (min-width: 768px) {
 		.heritage-section {
-			padding: 30px 15px 24px;
+			padding-top: 54px;
+			padding-bottom: 38px;
 		}
 	}
 
