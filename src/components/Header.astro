@@ -1,0 +1,102 @@
+---
+const links = [
+  { name: "Home", url: "/" },
+  { name: "Landmarks", url: "/landmarks" },
+  { name: "Festivals", url: "/festivals" },
+  { name: "Visit", url: "/visit" }
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-forest text-white sticky top-0 z-50">
+  <nav class="header-nav">
+    <a href="/" class="brand">
+      PALAWAN<span class="text-gold">.</span>
+    </a>
+
+    <div class="nav-links">
+      {links.map(link => (
+        <a
+          href={link.url}
+          class:list={[
+            "hover:text-gold transition",
+            currentPath === link.url ? "text-gold" : ""
+          ]}
+        >
+          {link.name}
+        </a>
+      ))}
+    </div>
+
+    <a href="/visit" class="explore-button">
+      Explore
+    </a>
+  </nav>
+</header>
+
+<style>
+  .header-nav {
+    height: 38px;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 7px;
+    display: flex;
+    align-items: center;
+  }
+
+  .brand {
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto;
+  }
+
+  .nav-links a {
+    color: white;
+    font-size: 7.5px;
+    line-height: 1;
+    font-weight: 600;
+  }
+
+  .explore-button {
+    min-width: 51px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #c89b50;
+    color: #174d3a;
+    font-size: 7.5px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .header-nav {
+      height: 56px;
+      padding: 0 16px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .brand {
+      margin-right: auto;
+      font-size: 14px;
+    }
+
+    .explore-button {
+      height: 32px;
+      min-width: 72px;
+      font-size: 11px;
+    }
+  }
+</style>

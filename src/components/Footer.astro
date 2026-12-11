@@ -1,0 +1,102 @@
+<footer class="site-footer">
+  <div class="footer-main">
+    <div>
+      <h2>Palawan Heritage Guide</h2>
+      <p>
+        Celebrating the culture, heritage, and natural beauty of Palawan.
+      </p>
+    </div>
+
+    <div class="footer-explore">
+      <h3>Explore</h3>
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/landmarks">Landmarks</a>
+        <a href="/festivals">Festivals</a>
+        <a href="/visit">Visitor Guide</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Puerto Princesa &amp; Coron Heritage Guide.
+    Educational Cultural Tourism Project.
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    min-height: 72px;
+    padding: 10px 7px 8px;
+    background: #123c3a;
+    color: white;
+  }
+
+  .footer-main {
+    max-width: 1160px;
+    min-height: 38px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-main h2 {
+    margin: 0 0 5px;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  .footer-main p {
+    margin: 0;
+    color: #d4ded9;
+    font-size: 7px;
+  }
+
+  .footer-explore h3 {
+    margin: 0 0 4px;
+    font-size: 7.5px;
+  }
+
+  .footer-explore nav {
+    display: flex;
+    gap: 12px;
+  }
+
+  .footer-explore a {
+    color: #d9e3df;
+    font-size: 7px;
+  }
+
+  .footer-bottom {
+    max-width: 1160px;
+    margin: 6px auto 0;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    color: #d4ded9;
+    text-align: center;
+    font-size: 6.5px;
+  }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding: 18px 16px 12px;
+    }
+
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .footer-main h2 {
+      font-size: 18px;
+    }
+
+    .footer-main p,
+    .footer-explore h3,
+    .footer-explore a,
+    .footer-bottom {
+      font-size: 10px;
+    }
+  }
+</style>

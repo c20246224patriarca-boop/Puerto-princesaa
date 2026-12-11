@@ -1,0 +1,296 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const festivals = [
+  {
+    number: "01",
+    name: "Balayong Festival",
+    month: "March 4",
+    category: "City Celebration",
+    image: "/images/balayong-festival.png",
+    description: "Celebrates the founding anniversary of Puerto Princesa through street dancing, parades, and Balayong tree planting.",
+    location: "Puerto Princesa City"
+  },
+  {
+    number: "02",
+    name: "Pangalipay sa Baybay",
+    month: "April",
+    category: "Summer Festival",
+    image: "/images/pangangalipay-sa-baybay.png",
+    description: "A summer celebration featuring fireworks, dance competitions, boat races, and coastal activities.",
+    location: "Puerto Princesa Baywalk"
+  },
+  {
+    number: "03",
+    name: "Karagatan Festival",
+    month: "May",
+    category: "Ocean Festival",
+    image: "/images/karagatan-festival.png",
+    description: "Celebrates the ocean through marine activities and coastal environmental awareness.",
+    location: "Puerto Princesa"
+  },
+  {
+    number: "04",
+    name: "Tandikan Festival",
+    month: "June",
+    category: "Tourism Festival",
+    image: "/images/tandikan-festival.png",
+    description: "Showcases local tourism, cuisine, performances, and Palawan talents.",
+    location: "Puerto Princesa"
+  }
+];
+---
+
+<Layout title="Festivals of Puerto Princesa | Palawan Heritage Guide">
+  <section class="festival-hero">
+    <div class="hero-content">
+      <span class="eyebrow">CULTURE • TRADITIONS • CELEBRATIONS</span>
+      <h1>Festivals of Puerto Princesa</h1>
+      <p>
+        Experience the colorful festivals of Puerto Princesa.
+        Discover traditional dances, local celebrations,
+        music, food, and the rich cultural heritage of Palawan.
+      </p>
+      <a href="#festival-list" class="explore-btn">Explore Festivals →</a>
+    </div>
+  </section>
+
+  <section class="festival-section" id="festival-list">
+    <div class="section-title">
+      <span class="eyebrow">CELEBRATING OUR CULTURE</span>
+      <h2>Discover Local Festivals</h2>
+      <p>Every festival tells a story about the people, traditions, and natural beauty of Puerto Princesa.</p>
+    </div>
+
+    <div class="festival-grid">
+      {festivals.map((festival) => (
+        <article class="festival-card">
+          <div class="festival-image">
+            <img src={festival.image} alt={festival.name} loading="lazy" />
+            <span class="festival-number">{festival.number}</span>
+            <span class="festival-month">{festival.month}</span>
+          </div>
+
+          <div class="festival-info">
+            <span class="festival-category">{festival.category}</span>
+            <h3>{festival.name}</h3>
+            <p>{festival.description}</p>
+
+            <div class="festival-location">
+              <span>📍</span>
+              <span>{festival.location}</span>
+            </div>
+
+            <a
+              href={`https://www.google.com/search?q=${encodeURIComponent(festival.name + " Puerto Princesa Palawan")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="read-more"
+            >
+              Learn More →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="festival-banner">
+    <span class="eyebrow">WELCOME TO PALAWAN</span>
+    <h2>Celebrate the Culture of Puerto Princesa</h2>
+    <p>Experience the traditions, discover the stories, and enjoy the beautiful celebrations of our city.</p>
+    <a href="/visit" class="explore-btn">Explore Destinations →</a>
+  </section>
+</Layout>
+
+<style>
+  .festival-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    padding: 65px 7%;
+    background:
+      linear-gradient(90deg, rgba(0, 48, 35, .93), rgba(0, 48, 35, .45)),
+      url("/images/balayong-festival.png") center/cover;
+    color: white;
+  }
+
+  .hero-content {
+    max-width: 750px;
+  }
+
+  .eyebrow {
+    color: #d6a82f;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  .festival-hero h1 {
+    margin: 18px 0;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.15;
+  }
+
+  .festival-hero p {
+    max-width: 650px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+  }
+
+  .explore-btn {
+    display: inline-block;
+    background: #d5a52e;
+    color: #063f30;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+  }
+
+  .festival-section {
+    background: #f8f3e9;
+    padding: 55px 6%;
+  }
+
+  .section-title {
+    margin-bottom: 30px;
+  }
+
+  .section-title h2 {
+    margin: 12px 0;
+    color: #064331;
+    font-size: 32px;
+  }
+
+  .section-title p {
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .festival-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .festival-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform .3s, box-shadow .3s;
+  }
+
+  .festival-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .festival-image {
+    height: 210px;
+    position: relative;
+  }
+
+  .festival-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .festival-number {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #064331;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 8px;
+  }
+
+  .festival-month {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #d5a52e;
+    color: #063f30;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .festival-info {
+    padding: 22px;
+  }
+
+  .festival-category {
+    color: #a27a1b;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .festival-info h3 {
+    margin: 12px 0;
+    color: #064331;
+    font-size: 21px;
+  }
+
+  .festival-info p {
+    min-height: 105px;
+    color: #666;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  .festival-location {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #555;
+    font-size: 13px;
+  }
+
+  .read-more {
+    display: inline-block;
+    margin-top: 18px;
+    color: #087354;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .festival-banner {
+    background: #004331;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+  }
+
+  .festival-banner h2 {
+    margin: 15px 0;
+    font-size: 30px;
+  }
+
+  .festival-banner p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 950px) {
+    .festival-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .festival-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .festival-hero {
+      padding: 50px 7%;
+    }
+  }
+</style>

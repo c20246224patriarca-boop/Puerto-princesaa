@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #174D3A;
+  --color-teal: #123C3A;
+  --color-sand: #F4EBDD;
+  --color-gold: #C89B50;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f3e9;
+  color: #064b39;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  flex: 1;
+}
+
+::selection {
+  background: #C89B50;
+  color: white;
+}
+
+.page-content {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 45px 15px;
+}
+
+.eyebrow {
+  color: #ad8120;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.page-content h1 {
+  color: #174d3a;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.1;
+  margin: 0 0 15px;
+}
+
+.intro {
+  max-width: 700px;
+  line-height: 1.7;
+  color: #555;
+  margin: 0 0 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+  color: #174a39;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-info {
+  padding: 20px;
+}
+
+.card-info h2 {
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.card-info p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  background: #f1d58c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .page-content {
+    padding: 28px 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

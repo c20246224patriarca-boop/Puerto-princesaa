@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const landmarks = [
+  {
+    name: "Plaza Cuartel",
+    category: "Historical Landmark",
+    image: "/images/plaza-cuartel-photo.jpg",
+    description: "A historic World War II memorial site that commemorates the tragic events of the Palawan Massacre of 1944.",
+    location: "Taft Street, Puerto Princesa"
+  },
+  {
+    name: "Immaculate Conception Cathedral",
+    category: "Religious Heritage",
+    image: "/images/immaculate-conception-photo.jpg",
+    description: "A beautiful blue-and-white cathedral and an important religious landmark in Puerto Princesa.",
+    location: "Rizal Avenue, Puerto Princesa"
+  },
+  {
+    name: "Palawan Museum",
+    category: "Museum and Culture",
+    image: "/images/palawan-museum-photo.jpg",
+    description: "Discover the history, traditional culture, artifacts, and heritage of Palawan.",
+    location: "Puerto Princesa City"
+  },
+  {
+    name: "Iwahig Penal Colony",
+    category: "Historical Heritage",
+    image: "https://images.unsplash.com/photo-1511497584788-876760111969?w=900",
+    description: "A historic penal settlement established during the American colonial period, known for its unique community-based correctional system.",
+    location: "Iwahig, Puerto Princesa"
+  },
+  {
+    name: "Mendoza Park",
+    category: "Historical Park",
+    image: "https://i0.wp.com/yourpalawan.com/wp-content/uploads/2022/08/MendozaPark.jpg?fit=3642%2C2088&ssl=1",
+    description: "A historic public park in Puerto Princesa named after Palawan hero Dr. Higinio Mendoza.",
+    location: "Puerto Princesa City Center"
+  },
+  {
+    name: "Puerto Princesa Underground River",
+    category: "Natural Heritage",
+    image: "https://upload.wikimedia.org/wikipedia/commons/e/ed/Inside_the_Palawan_underground_River.jpg",
+    description: "Explore a spectacular underground river surrounded by limestone formations and natural beauty.",
+    location: "Barangay Cabayugan, Puerto Princesa"
+  }
+];
+---
+
+<Layout title="Historical Landmarks | Palawan Heritage Guide">
+  <section class="landmark-page">
+    <div class="hero">
+      <p class="eyebrow">EXPLORE PUERTO PRINCESA</p>
+      <h1>Historical Landmarks of Puerto Princesa</h1>
+      <p>
+        Discover the historical treasures, religious heritage,
+        cultural museums, and natural wonders of Puerto Princesa.
+        Explore the stories that make Palawan unique.
+      </p>
+      <a href="#landmarks" class="hero-button">Explore Landmarks</a>
+    </div>
+
+    <div class="section-heading" id="landmarks">
+      <p class="eyebrow">DISCOVER OUR HERITAGE</p>
+      <h2>Famous Places and Landmarks</h2>
+      <p>Explore the beauty and history of Puerto Princesa.</p>
+    </div>
+
+    <div class="landmark-grid">
+      {landmarks.map((place, index) => (
+        <article class="landmark-card">
+          <div class="image-container">
+            <img src={place.image} alt={place.name} loading="lazy" />
+            <span class="number">{String(index + 1).padStart(2, "0")}</span>
+            <span class="category">{place.category}</span>
+          </div>
+
+          <div class="card-content">
+            <h3>{place.name}</h3>
+            <p>{place.description}</p>
+
+            <div class="location">
+              <span>📍</span>
+              <span>{place.location}</span>
+            </div>
+
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + " Puerto Princesa Palawan")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="view-link"
+            >
+              View Location →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .landmark-page {
+    background: #f8f3e9;
+    padding-bottom: 55px;
+  }
+
+  .hero {
+    padding: 75px 7%;
+    background:
+      linear-gradient(90deg, rgba(0, 48, 35, .92), rgba(0, 48, 35, .48)),
+      url("/images/plaza-cuartel-photo.jpg") center/cover;
+    color: white;
+  }
+
+  .eyebrow {
+    color: #c99c32;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin: 0 0 15px;
+  }
+
+  .hero h1 {
+    max-width: 750px;
+    margin: 0 0 20px;
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.15;
+  }
+
+  .hero p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 0 25px;
+    line-height: 1.8;
+  }
+
+  .hero-button {
+    display: inline-block;
+    background: #d5a52e;
+    color: #064331;
+    padding: 13px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .section-heading {
+    padding: 45px 6% 25px;
+  }
+
+  .section-heading h2 {
+    color: #064331;
+    font-size: 30px;
+    margin: 0 0 10px;
+  }
+
+  .section-heading p:not(.eyebrow) {
+    color: #666;
+  }
+
+  .landmark-grid {
+    padding: 0 6%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+
+  .landmark-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform .3s, box-shadow .3s;
+  }
+
+  .landmark-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .image-container {
+    height: 220px;
+    position: relative;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .number {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: white;
+    background: #064331;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .category {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #d5a52e;
+    color: #173c2e;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .card-content {
+    padding: 22px;
+  }
+
+  .card-content h3 {
+    color: #064331;
+    font-size: 21px;
+    margin: 0 0 12px;
+  }
+
+  .card-content p {
+    min-height: 95px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #555;
+    font-size: 13px;
+  }
+
+  .view-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #087354;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .view-link:hover {
+    color: #c18b19;
+  }
+
+  @media (max-width: 900px) {
+    .landmark-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .landmark-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding: 55px 7%;
+    }
+
+    .image-container {
+      height: 210px;
+    }
+  }
+</style>
